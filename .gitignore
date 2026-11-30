@@ -1,0 +1,43 @@
+# Local build products and platform handoffs
+node_modules/
+dist/
+outputs/
+*.zip
+*.skill
+.xhs-official/
+.codex/
+.claude/
+.skill/
+assets-submit/
+validation-report.json
+official-validation.json
+examples/*/official-*/
+
+# Runtime and editor output
+coverage/
+.tmp/
+tmp/
+logs/
+*.log
+screenshots/
+recordings/
+*.har
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local configuration and credentials
+.env
+.env.*
+.npmrc
+.netrc
+.git-credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+credentials*.json
+secrets*.json
+cookies*.json
+tokens*.json

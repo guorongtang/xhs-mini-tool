@@ -1,0 +1,40 @@
+# Build and local testing
+node_modules/
+dist/
+outputs/
+coverage/
+*.zip
+*.skill
+assets-submit/
+validation-report.json
+official-validation.json
+.xhs-official/
+.codex/
+.claude/
+.skill/
+
+# Local-only materials
+.tmp/
+logs/
+*.log
+screenshots/
+recordings/
+*.har
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local configuration and credentials
+.env
+.env.*
+.npmrc
+.netrc
+.git-credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+cookies*.json
+tokens*.json

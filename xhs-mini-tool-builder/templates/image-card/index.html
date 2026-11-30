@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./xhs.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <span class="brand">{{TITLE}}</span>
+      <span class="badge">3:4 竖版</span>
+    </header>
+
+    <main class="stage">
+      <section class="editor">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="cardCanvas" width="1080" height="1440" aria-label="图片卡片预览"></canvas>
+          <div class="empty" id="emptyState">
+            <div class="empty-inner">
+              <span class="empty-mark" aria-hidden="true">+</span>
+              <p class="empty-title">选择一张图片开始</p>
+              <p class="empty-sub">竖版 3:4 · 导出 1080 × 1440</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="hint">拖动画面调整位置，标题和落款会显示在底部。</p>
+
+        <button type="button" class="btn btn-primary btn-block" id="pickBtn" disabled>选择图片</button>
+        <input id="fileInput" class="file-input" type="file" accept="image/*" aria-label="选择图片" disabled>
+        <p class="hint" id="startupStatus" role="status">若无法选择图片，请退出后重新打开。</p>
+        <p class="hint" id="cardStatus" role="status" hidden></p>
+
+        <div class="filter-row" role="group" aria-label="滤镜">
+          <button type="button" class="chip is-active" data-filter="none" aria-pressed="true" disabled>原图</button>
+          <button type="button" class="chip" data-filter="warm" aria-pressed="false" disabled>暖色</button>
+          <button type="button" class="chip" data-filter="mono" aria-pressed="false" disabled>黑白</button>
+        </div>
+        <p class="hint" id="filterHint" hidden>当前环境不支持滤镜，已使用原图。</p>
+
+        <label class="field">
+          <span class="field-label">标题</span>
+          <input id="titleInput" type="text" maxlength="30" placeholder="写一句标题" autocomplete="off" disabled>
+        </label>
+
+        <label class="field">
+          <span class="field-label">落款</span>
+          <input id="signInput" type="text" maxlength="20" placeholder="留下名字或日期" autocomplete="off" disabled>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="saveBtn" disabled>保存图片</button>
+          <button type="button" class="btn btn-secondary" id="postBtn" disabled>去发笔记</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>图片仅在本机处理</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

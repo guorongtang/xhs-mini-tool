@@ -1,0 +1,9 @@
+{
+  "slug": "weekend-energy",
+  "title": "周末能量测试",
+  "template": "quiz",
+  "brand": "#FF2442",
+  "createdAt": "2026-11-27T09:21:44.813Z",
+  "rulesVersion": "2026-11-30.1",
+  "intro": "六题测出你的周末能量类型"
+}

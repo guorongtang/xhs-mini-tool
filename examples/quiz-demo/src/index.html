@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>周末能量测试</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./xhs.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <span class="brand">周末能量实验室</span>
+      <span class="counter" id="counter" hidden></span>
+    </header>
+
+    <main class="stage">
+      <section class="screen intro" id="screenIntro">
+        <p class="eyebrow">周末能量实验室</p>
+        <h1 class="intro-title">周末能量测试</h1>
+        <p class="intro-sub">6 道题，看看你的周末更需要的能量。</p>
+        <p class="intro-note">凭第一反应选择，结果仅供娱乐。</p>
+        <div class="start-control">
+          <button type="button" class="btn btn-primary btn-block" id="startBtn" disabled>开始测试</button>
+          <p class="startup-status" id="startupStatus" role="status">若无法开始，请退出后重新打开。</p>
+        </div>
+      </section>
+
+      <section class="screen" id="screenQuiz" hidden>
+        <div class="progress" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+        <p class="qcount" id="qcount">第 1 题 / 共 6 题</p>
+        <h2 class="question" id="questionText"></h2>
+        <div class="options" id="options"></div>
+        <button type="button" class="btn btn-ghost" id="backBtn" hidden>上一题</button>
+      </section>
+
+      <section class="screen result" id="screenResult" hidden>
+        <p class="eyebrow" id="resultEyebrow">你的周末能量类型</p>
+        <h2 class="result-name" id="resultName"></h2>
+        <p class="result-desc" id="resultDesc"></p>
+        <div class="tags" id="resultTags"></div>
+
+        <div class="card-wrap" id="cardWrap">
+          <canvas id="cardCanvas" width="1080" height="1440" aria-label="结果卡预览"></canvas>
+        </div>
+        <p class="fineprint" id="cardStatus" role="status" hidden>当前环境无法生成图片，可以截图保存测试结果。</p>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="saveBtn">保存图片</button>
+          <button type="button" class="btn btn-secondary" id="postBtn">去发笔记</button>
+          <button type="button" class="btn btn-ghost" id="restartBtn">再测一次</button>
+        </div>
+        <p class="fineprint">结果仅供娱乐，不构成任何建议。</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>周末能量实验室 · 结果仅供娱乐</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
